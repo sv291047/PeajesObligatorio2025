@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú Admin</title><script src="peajes/vistaWeb.js"></script>
+</head><body>
+<h1>Menú Administrador</h1>
+<ul>
+  <li><a href="./emulador.html">Emular tránsito</a></li>
+  <li><a href="./AsignarBonificacion.html">Asignar bonificaciones</a></li>
+  <li><a href="./CambioEstadoPropietario.html">Cambiar estado propietario</a></li>
+</ul>
+<form id="f"><button>Salir</button></form>
+<script>
+document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); submit('/acceso/logoutAdmin',''); });
+function mostrar_usuarioNoAutenticado(destino){ window.location.assign('/peajes/'+destino); }
+</script>
+<p><a href="./index.html">↩ Volver</a></p>
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Administrador</title>
+  <script src="peajes/vistaWeb.js"></script>
+  <style>
+    :root { font-family: system-ui, Arial, sans-serif; }
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; background:#f8fafc; }
+    .card { width:min(520px, 92vw); background:#fff; border-radius:16px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+    h1 { margin:0 0 16px; font-size:1.4rem; }
+    .field { display:flex; flex-direction:column; gap:6px; margin:10px 0; }
+    input { padding:12px; border:1px solid #cbd5e1; border-radius:10px; }
+    button { padding:12px 16px; border:0; border-radius:10px; background:#22c55e; color:#fff; cursor:pointer; }
+    .msg { margin-top:12px; color:#b91c1c; min-height:1.4em; }
+    a { display:inline-block; margin-top:12px; color:#0ea5e9; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Ingresar — Administrador</h1>
+    <form id="formLogin" autocomplete="off">
+      <div class="field">
+        <label for="nombre">Nombre de usuario</label>
+        <input id="nombre" name="nombre" required />
+      </div>
+      <div class="field">
+        <label for="contrasenia">Contraseña</label>
+        <input id="contrasenia" name="contrasenia" type="password" required />
+      </div>
+      <button type="submit">Ingresar</button>
+    </form>
+    <div id="msg" class="msg" aria-live="polite"></div>
+    <a href="./index.html">↩ Volver al menú</a>
+  </main>
+
+  <script>
+    document.getElementById('formLogin').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const contrasenia = document.getElementById('contrasenia').value;
+      const data = `nombre=${encodeURIComponent(nombre)}&contrasenia=${encodeURIComponent(contrasenia)}`;
+      submit('/acceso/loginAdmin', data);
+    });
+
+    function procesarErrorSubmit(status, text) {
+      document.getElementById('msg').textContent = text || 'Error en el login';
+    }
+
+    // id = "loginExitoso" con parametro="menuAdmin.html" → redirigir a /peajes/menuAdmin.html
+    function mostrar_loginExitoso(parametro) {
+      const url = typeof parametro === 'string' ? parametro : 'menuAdmin.html';
+      window.location.assign(`/peajes/${url}`);
+    }
+
+    function mostrar_errorLogin(mensaje) {
+      document.getElementById('msg').textContent = mensaje || 'Credenciales inválidas';
+    }
+  </script>
+</body>
+</html>
